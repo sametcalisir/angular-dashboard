@@ -1,0 +1,15 @@
+<div cdkDropListGroup>
+  <lib-dashboard-header></lib-dashboard-header>
+
+  <div #dashboard class="dashboard-widgets">
+    @for (widget of dashboardManager.addedWidgets(); track widget.id){
+    <lib-widget
+      cdkDropList
+      [data]="widget"
+      (cdkDropListDropped)="drop($event)"
+      [cdkDropListData]="widget.id"
+    ></lib-widget>
+    }
+    <div cdkDropList></div>
+  </div>
+</div>

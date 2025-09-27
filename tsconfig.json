@@ -3,6 +3,11 @@
 {
   "compileOnSave": false,
   "compilerOptions": {
+    "paths": {
+      "dashboard-core": [
+        "./dist/dashboard-core"
+      ]
+    },
     "strict": true,
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,
@@ -22,5 +27,19 @@
     "typeCheckHostBindings": true,
     "strictTemplates": true
   },
-  "files": []
+  "files": [],
+  "references": [
+    {
+      "path": "./projects/dashboard-core/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/dashboard-core/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/dashboard-app/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/dashboard-app/tsconfig.spec.json"
+    }
+  ]
 }
