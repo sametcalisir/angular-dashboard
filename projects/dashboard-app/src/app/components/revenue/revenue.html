@@ -1,1 +1,105 @@
-<p>revenue works!</p>
+@switch (variant()) {
+  @case ('kpi') {
+    <div class="kpi-layout">
+      <div class="kpi-main">
+        <span class="kpi-value">{{ amount() }}</span>
+        @if (change()) {
+          <span
+            class="kpi-badge"
+            [class.positive]="changeType() === 'positive'"
+            [class.negative]="changeType() === 'negative'"
+            [class.neutral]="changeType() === 'neutral'"
+          >
+            {{ change() }}
+          </span>
+        }
+      </div>
+      @if (subtitle()) {
+        <p class="kpi-subtitle">{{ subtitle() }}</p>
+      }
+    </div>
+  }
+
+  @case ('bars') {
+    <div class="bars-layout">
+      @if (subtitle()) {
+        <p class="section-subtitle">{{ subtitle() }}</p>
+      }
+      <div class="bars-grid">
+        @for (bar of bars(); track bar.label) {
+          <div class="bar-column">
+            <span class="bar-value">{{ bar.displayValue }}</span>
+            <div class="bar-track">
+              <div class="bar-fill" [style.height.%]="bar.value"></div>
+            </div>
+            <span class="bar-label">{{ bar.label }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  @case ('progress') {
+    <div class="progress-layout">
+      @if (subtitle()) {
+        <p class="section-subtitle">{{ subtitle() }}</p>
+      }
+      <div class="progress-list">
+        @for (metric of metrics(); track metric.label) {
+          <div class="progress-item">
+            <div class="progress-header">
+              <span class="progress-label">{{ metric.label }}</span>
+              <span class="progress-value">{{ metric.value }}</span>
+            </div>
+            <div class="progress-track">
+              <div
+                class="progress-fill"
+                [style.width.%]="metric.percent"
+              ></div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  @case ('list') {
+    <div class="list-layout">
+      @for (item of items(); track item.title) {
+        <div class="list-row">
+          <div class="list-info">
+            <span class="list-title">{{ item.title }}</span>
+            @if (item.subtitle) {
+              <span class="list-subtitle">{{ item.subtitle }}</span>
+            }
+          </div>
+          <div class="list-meta">
+            <span class="list-value">{{ item.value }}</span>
+            @if (item.badge) {
+              <span class="list-badge">{{ item.badge }}</span>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  @case ('summary') {
+    <div class="summary-layout">
+      @if (subtitle()) {
+        <p class="section-subtitle">{{ subtitle() }}</p>
+      }
+      <div class="summary-grid">
+        @for (stat of stats(); track stat.label) {
+          <div class="summary-tile">
+            <span class="summary-label">{{ stat.label }}</span>
+            <span class="summary-value">{{ stat.value }}</span>
+            @if (stat.note) {
+              <span class="summary-note">{{ stat.note }}</span>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  }
+}

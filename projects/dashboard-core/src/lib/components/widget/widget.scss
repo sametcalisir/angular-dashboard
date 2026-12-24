@@ -1,32 +1,160 @@
 :host {
   display: block;
+  position: relative;
+  box-sizing: border-box;
   border-radius: 16px;
+  height: 100%;
+  z-index: 1;
+}
+
+:host(.is-resizing-host) {
+  z-index: 10;
 }
 
 .container {
   position: relative;
   height: 100%;
   width: 100%;
-  padding: 32px;
+  padding: 16px;
   box-sizing: border-box;
   border-radius: inherit;
-  overflow: hidden;
-}
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+  transition: box-shadow 0.2s ease;
 
-.settings-button {
-  position: absolute;
-  top: 20px;
-  right: 20px;
+  &.is-resizing {
+    z-index: 10;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+
+    * {
+      pointer-events: none !important;
+      user-select: none !important;
+    }
+  }
 }
 
 .header {
-  cursor: move;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 0 8px 0;
+
+  .drag-handle {
+    cursor: move;
+    flex-grow: 1;
+  }
+}
+
+.settings-button {
+  flex-shrink: 0;
 }
 
 .card-content {
   position: relative;
-  height: 100%;
+  flex-grow: 1;
   width: 100%;
   box-sizing: border-box;
   overflow: hidden;
+  padding: 0;
+}
+
+/* Tutamaklar (Handles) */
+.resize-handle {
+  position: absolute;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+
+  /* Sağ Kenar Çubuğu (East) */
+  &.handle-e {
+    top: 0;
+    right: -6px;
+    width: 12px;
+    height: 100%;
+    cursor: e-resize;
+
+    &::after {
+      content: '';
+      width: 4px;
+      height: 40px;
+      background-color: var(--mat-sys-primary, #0288d1);
+      border-radius: 4px;
+      opacity: 0.35;
+      transition: opacity 0.2s ease, height 0.2s ease;
+    }
+
+    &:hover::after {
+      opacity: 1;
+      height: 60%;
+    }
+  }
+
+  /* Alt Kenar Çubuğu (South) */
+  &.handle-s {
+    bottom: -6px;
+    left: 0;
+    width: 100%;
+    height: 12px;
+    cursor: s-resize;
+
+    &::after {
+      content: '';
+      width: 40px;
+      height: 4px;
+      background-color: var(--mat-sys-primary, #0288d1);
+      border-radius: 4px;
+      opacity: 0.35;
+      transition: opacity 0.2s ease, width 0.2s ease;
+    }
+
+    &:hover::after {
+      opacity: 1;
+      width: 60%;
+    }
+  }
+
+  /* Sağ Alt Köşe Tutamağı (South-East) */
+  &.handle-se {
+    right: -2px;
+    bottom: -2px;
+    width: 20px;
+    height: 20px;
+    cursor: se-resize;
+
+    .resize-icon {
+      font-size: 16px;
+      width: 16px;
+      height: 16px;
+      color: var(--mat-sys-primary, #0288d1);
+      opacity: 0.55;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    &:hover .resize-icon {
+      opacity: 1;
+      transform: scale(1.2);
+    }
+  }
+}
+
+/* Snap Ghost Görsel Önizleme */
+.snap-ghost {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 2px dashed var(--mat-sys-primary, #0288d1);
+  background-color: color-mix(
+    in srgb,
+    var(--mat-sys-primary, #0288d1) 12%,
+    transparent
+  );
+  border-radius: 16px;
+  box-sizing: border-box;
+  pointer-events: none;
+  z-index: 25;
+  transition: width 0.15s cubic-bezier(0.25, 0.8, 0.25, 1),
+    height 0.15s cubic-bezier(0.25, 0.8, 0.25, 1);
 }

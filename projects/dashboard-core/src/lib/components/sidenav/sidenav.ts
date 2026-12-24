@@ -1,5 +1,5 @@
 import { Component, input, output, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatDivider, MatListModule, MatNavList } from '@angular/material/list';
@@ -14,19 +14,20 @@ export type MenuItem = {
 @Component({
   selector: 'lib-sidenav',
   imports: [
-    CommonModule,
     MatIconModule,
     MatMenuModule,
     MatListModule,
     MatDivider,
     MatNavList,
     MatMenuTrigger,
-    RouterLink,
-  ],
+    RouterLink
+],
   templateUrl: './sidenav.html',
   styleUrl: './sidenav.scss',
 })
 export class Sidenav {
+  readonly currentYear = new Date().getFullYear();
+
   collapsed = input<boolean>(false);
   isMinimized = input<boolean>(false);
 

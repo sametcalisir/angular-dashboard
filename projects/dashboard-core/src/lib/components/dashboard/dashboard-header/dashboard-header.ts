@@ -23,8 +23,10 @@ export class DashboardHeader {
 
   widgetsOpen = signal(false);
 
-  widgetPutBack(event: CdkDragDrop<number, any>) {
+  widgetPutBack(event: CdkDragDrop<number, number, number | undefined>) {
     const { previousContainer } = event;
-    this.dashboardManager.removeWidget(previousContainer.data);
+    if (previousContainer.data !== undefined) {
+      this.dashboardManager.removeWidget(previousContainer.data);
+    }
   }
 }

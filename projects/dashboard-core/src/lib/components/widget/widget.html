@@ -1,17 +1,21 @@
 <mat-card
   class="container"
+  [class.is-resizing]="isResizing()"
   [style.background-color]="data().backgroundColor"
   [style.color]="data().color ?? 'inherit'"
   cdkDrag
   cdkDragPreviewContainer="parent"
+  [cdkDragDisabled]="isResizing()"
   #dragRef
 >
   <mat-card-header
     class="header"
     [style.--mdc-icon-button-icon-color]="data().color ?? 'inherit'"
   >
-    <mat-card-title class="m-0">{{ data().label }}</mat-card-title>
-    @if(data().id !== 7) {
+    <div class="drag-handle" cdkDragHandle>
+      <mat-card-title class="m-0">{{ data().label }}</mat-card-title>
+    </div>
+    @if(data().id !== emptyWidgetId) {
     <button
       mat-icon-button
       class="settings-button"
@@ -23,8 +27,34 @@
   </mat-card-header>
 
   <mat-card-content class="card-content">
-    <ng-container [ngComponentOutlet]="data().content"></ng-container>
+    <ng-container
+      [ngComponentOutlet]="data().content"
+      [ngComponentOutletInputs]="data().inputs"
+    ></ng-container>
   </mat-card-content>
+
+  <!-- RESIZE TUTAMAKLARI -->
+  @if(data().id !== emptyWidgetId) {
+  <!-- Sağ Kenar Tutamağı (East) -->
+  <div
+    class="resize-handle handle-e"
+    (pointerdown)="onResizePointerDown($event, 'e')"
+  ></div>
+
+  <!-- Alt Kenar Tutamağı (South) -->
+  <div
+    class="resize-handle handle-s"
+    (pointerdown)="onResizePointerDown($event, 's')"
+  ></div>
+
+  <!-- Sağ Alt Köşe Tutamağı (South-East) -->
+  <div
+    class="resize-handle handle-se"
+    (pointerdown)="onResizePointerDown($event, 'se')"
+  >
+    <mat-icon class="resize-icon">south_east</mat-icon>
+  </div>
+  }
 
   @if(showOptions()){
   <lib-widget-options
@@ -35,3 +65,12 @@
 
   <div *cdkDragPlaceholder></div>
 </mat-card>
+
+<!-- SNAP GHOST (Yalnızca görsel önizleme) -->
+@if (isResizing()) {
+<div
+  class="snap-ghost"
+  [style.width.px]="ghostWidthPx()"
+  [style.height.px]="ghostHeightPx()"
+></div>
+}

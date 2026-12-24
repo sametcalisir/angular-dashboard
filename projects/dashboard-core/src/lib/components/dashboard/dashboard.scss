@@ -1,6 +1,31 @@
 .dashboard-widgets {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-rows: 100px;
   gap: 16px;
-  grid-auto-rows: 150px;
+  position: relative;
+  min-height: 800px;
+}
+
+/* Arka Plan Grid Matrisi Stilleri */
+.grid-background-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-rows: 100px;
+  gap: 16px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.grid-cell {
+  background-color: color-mix(
+    in srgb,
+    var(--mat-sys-outline-variant, #dce2eb) 45%,
+    transparent
+  );
+  border-radius: 16px;
+  height: 100%;
+  width: 100%;
 }

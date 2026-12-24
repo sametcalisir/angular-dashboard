@@ -1,13 +1,26 @@
 <div cdkDropListGroup>
   <lib-dashboard-header></lib-dashboard-header>
 
-  <div #dashboard class="dashboard-widgets">
+  <div
+    #dashboard
+    class="dashboard-widgets"
+    [class.is-interacting]="isInteracting()"
+  >
+    @if (isInteracting()) {
+    <div class="grid-background-overlay">
+      @for (cell of gridCells(); track $index) {
+      <div class="grid-cell"></div>
+      }
+    </div>
+    }
+
     @for (widget of dashboardManager.addedWidgets(); track widget.id){
     <lib-widget
       cdkDropList
       [data]="widget"
       (cdkDropListDropped)="drop($event)"
       [cdkDropListData]="widget.id"
+      (interactionStateChange)="isInteracting.set($event)"
     ></lib-widget>
     }
     <div cdkDropList></div>

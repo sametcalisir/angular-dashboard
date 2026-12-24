@@ -6,13 +6,13 @@
   Width
   <mat-button-toggle-group
     hideSingleSelectionIndicator="true"
-    [value]="data().columns ?? 1"
+    [value]="data().columns ?? 6"
     (change)="dashboardManager.updateWidget(data().id, { columns: +$event.value })"
   >
-    <mat-button-toggle [value]="1">1</mat-button-toggle>
-    <mat-button-toggle [value]="2">2</mat-button-toggle>
     <mat-button-toggle [value]="3">3</mat-button-toggle>
-    <mat-button-toggle [value]="4">4</mat-button-toggle>
+    <mat-button-toggle [value]="6">6</mat-button-toggle>
+    <mat-button-toggle [value]="9">9</mat-button-toggle>
+    <mat-button-toggle [value]="12">12</mat-button-toggle>
   </mat-button-toggle-group>
 </div>
 
@@ -20,7 +20,7 @@
   Height
   <mat-button-toggle-group
     hideSingleSelectionIndicator="true"
-    [value]="data().rows ?? 1"
+    [value]="data().rows ?? 2"
     (change)="dashboardManager.updateWidget(data().id, { rows: +$event.value })"
   >
     <mat-button-toggle [value]="1">1</mat-button-toggle>

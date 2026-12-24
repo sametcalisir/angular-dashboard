@@ -1,8 +1,8 @@
 :host {
   position: absolute;
   z-index: 2;
-  background: whitesmoke;
-  color: black;
+  background: var(--mat-sys-secondary-container);
+  color: var(--mat-sys-on-secondary-container);
   top: 0;
   left: 0;
   border-radius: inherit;
@@ -48,5 +48,12 @@
   position: absolute;
   top: 0;
   left: 0;
-  color: #cc0000;
+
+  mat-icon {
+    color: var(--mat-sys-error, #ba1a1a);
+  }
+}
+
+mat-icon {
+  color: var(--mat-sys-primary);
 }
