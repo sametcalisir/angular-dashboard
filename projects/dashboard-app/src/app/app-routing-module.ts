@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { Dashboard } from '../../../dashboard-core/src/lib/components/dashboard/dashboard';
+import { Dashboard } from 'dashboard-core';
 
 const routes: Routes = [
   {

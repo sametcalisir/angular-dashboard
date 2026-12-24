@@ -13,9 +13,7 @@ import { MatListModule } from '@angular/material/list';
 import { MatSidenavContent, MatSidenavModule } from '@angular/material/sidenav';
 
 // Library
-import { Toolbar } from '../../../dashboard-core/src/lib/components/toolbar/toolbar';
-import { Sidenav } from '../../../dashboard-core/src/lib/components/sidenav/sidenav';
-import { Dashboard } from '../../../dashboard-core/src/lib/components/dashboard/dashboard';
+import { Dashboard, Sidenav, Toolbar } from 'dashboard-core';
 
 @NgModule({
   declarations: [App],

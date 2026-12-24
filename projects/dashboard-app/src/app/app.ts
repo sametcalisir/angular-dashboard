@@ -1,7 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
+import { ColorPalette, DashboardManager } from 'dashboard-core';
 import { Revenue } from './components/revenue/revenue';
-import { DashboardManager } from '../../../dashboard-core/src/lib/services/dashboard-manager';
-import { ColorPalette } from '../../../dashboard-core/src/lib/theme/services/color-palette';
 
 @Component({
   selector: 'app-root',
